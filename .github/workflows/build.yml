@@ -17,5 +17,20 @@ jobs:
             -project Haomaguan.xcodeproj \
             -scheme Haomaguan \
             -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
+      - name: Package unsigned IPA (for SideStore/AltStore)
+        run: |
+          APP=$(find build -name 'Haomaguan.app' -path '*Release-iphoneos*' | head -1)
+          if [ -z "$APP" ]; then APP=$(find build -name 'Haomaguan.app' | head -1); fi
+          echo "App: $APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry Haomaguan-unsigned.ipa Payload
+          ls -lh Haomaguan-unsigned.ipa
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Haomaguan-unsigned-ipa
+          path: Haomaguan-unsigned.ipa
