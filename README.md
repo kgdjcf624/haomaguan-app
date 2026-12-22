@@ -32,11 +32,27 @@ Web Bluetooth 接口，解决 iOS Safari / 主屏幕网页 App 不能蓝牙打�
 6. 打开「号码管」，点蓝牙连接时系统会弹蓝牙权限，点允许。
    选设备弹窗里点 TP66i（TP00 / SUPVAN）即可打印。
 
-### 免费签名 7 天过期
+### 免费签名 7 天过期：用 SideStore 自动续签（推荐，免费永久）
 
-用免费 Apple ID 签名装的 App，7 天后打不开，需要连 Mac 在 Xcode 里再 Run 一次
-（数据不会丢）。付费 Apple Developer 账号（99 美元/年）签的有效期 1 年，
-也可以走 TestFlight 分发。
+用免费 Apple ID 签名装的 App，7 天后打不开。解决办法是
+[SideStore](https://github.com/SideStore/SideStore)（AltStore 的分支）：
+它在手机本机用本地 VPN 给 App 重新签名，后台定期自动刷新 7 天期限，
+不用电脑常开、不用付费开发者账号。免费 Apple ID 最多同时装 3 个
+侧载 App（SideStore 自己占 1 个，号码管占 1 个，够用）。
+
+1. 按 SideStore 官网 https://sidestore.io 的指引，用电脑给手机装一次
+   SideStore 并生成配对文件，装好 LocalDevVPN（只装这一次）。
+2. 本仓库 GitHub Actions 每次构建都会产出未签名 IPA：
+   仓库 → Actions → 最新一次 build → Artifacts 里下载
+   `Haomaguan-unsigned-ipa`，解压得到 `Haomaguan-unsigned.ipa`。
+3. 手机上打开 SideStore → My Apps → + → 选这个 IPA，
+   用自己的 Apple ID 登录签名安装，「号码管」就到桌面了。
+4. 之后 SideStore 后台自动续签；保险起见可再加一个快捷指令自动化：
+   每周两次凌晨（手机充电+Wi-Fi 时）打开 LocalDevVPN → SideStore
+   Refresh All。过期了也只是打不开，数据不丢，刷新一下就恢复。
+
+不想用 SideStore 的话，老办法也行：连 Mac 在 Xcode 里再 Run 一次
+（数据不会丢）。付费 Apple Developer 账号（99 美元/年）签的有效期 1 年。
 
 ## 结构
 
