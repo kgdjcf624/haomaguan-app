@@ -1,0 +1,27 @@
+name: Haomaguan
+bundleIdPrefix: com.kgdjcf624
+deploymentTarget:
+  iOS: "16.0"
+options:
+  createIntermediateGroups: true
+targets:
+  Haomaguan:
+    type: application
+    platform: iOS
+    sources:
+      - path: Haomaguan
+        excludes:
+          - "Info.plist"
+    info:
+      path: Haomaguan/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kgdjcf624.haomaguan
+        PRODUCT_NAME: Haomaguan
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: NO

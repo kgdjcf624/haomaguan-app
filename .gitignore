@@ -1,0 +1,4 @@
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+DerivedData/
